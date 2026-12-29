@@ -16,15 +16,11 @@ int main(int argc, char **argv) {
   char sendline[BUFFER];
   struct sockaddr_in servaddr;
 
-  if (argc != 2) {
-    // use perror instead
-    fprintf(stderr, "Usage: server.out <IPaddress>\n");
-  }
-
   /* Create the TCP socket */
   if ((sockfd = socket(AF_INET, SOCK_STREAM, 0)) < 0) {
-    // use perror instead
-    fprintf(stderr, "Error when creating socket\n");
+
+    perror("socket");
+    return EXIT_FAILURE;
   }
 
   /* Allow port reuse */
